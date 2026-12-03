@@ -1,0 +1,33 @@
+{
+  "name": "hypercrypt",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HyperCard, raised from the dead. A browser-native stack builder for haunted interactive stories.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "verify": "tsc -b && vitest run",
+    "lint": "oxlint src",
+    "validate:stacks": "vitest run src/data/samples.test.ts",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "lz-string": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "fast-check": "latest",
+    "gh-pages": "latest",
+    "oxlint": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}
