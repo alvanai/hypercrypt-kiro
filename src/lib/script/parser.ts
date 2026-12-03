@@ -27,7 +27,7 @@ export type Stmt =
   | { type: 'hide'; line: number; name: Expr }
   | { type: 'answer'; line: number; text: Expr }
   | { type: 'play'; line: number; sound: Expr }
-  | { type: 'if'; line: number; cond: Expr; then: Stmt[]; else: Stmt[] }
+  | { type: 'if'; line: number; cond: Expr; thenBody: Stmt[]; elseBody: Stmt[] }
 
 export type HandlerName = 'click' | 'opencard'
 
@@ -204,13 +204,13 @@ class Parser {
         this.enter()
         const cond = this.parseExpr()
         this.expectWord('then')
-        const then = this.parseBlock(['else', 'end'])
-        let els: Stmt[] = []
-        if (this.eatWord('else')) els = this.parseBlock(['end'])
+        const thenBody = this.parseBlock(['else', 'end'])
+        let elseBody: Stmt[] = []
+        if (this.eatWord('else')) elseBody = this.parseBlock(['end'])
         this.expectWord('end')
         this.expectWord('if')
         this.leave()
-        return { type: 'if', line, cond, then, else: els }
+        return { type: 'if', line, cond, thenBody, elseBody }
       }
       default:
         return this.fail(`Unknown command "${t.text}".`, t)

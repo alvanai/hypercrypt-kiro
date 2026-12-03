@@ -186,7 +186,7 @@ class Run {
         return
       }
       case 'if':
-        this.block(toBool(this.eval(s.cond), s.line) ? s.then : s.else)
+        this.block(toBool(this.eval(s.cond), s.line) ? s.thenBody : s.elseBody)
         return
     }
   }

@@ -32,8 +32,8 @@ function goTargets(stmts: Stmt[], out: { name: string; line: number }[] = []) {
     if (s.type === 'go' && s.card?.type === 'lit' && typeof s.card.value === 'string') {
       out.push({ name: s.card.value, line: s.line })
     } else if (s.type === 'if') {
-      goTargets(s.then, out)
-      goTargets(s.else, out)
+      goTargets(s.thenBody, out)
+      goTargets(s.elseBody, out)
     }
   }
   return out

@@ -63,7 +63,7 @@ describe('parse', () => {
     const { program, errors } = parse(click('if 1 < 2 then\n answer "a"\nelse\n answer "b"\nend if'))
     expect(errors).toEqual([])
     const s = program.handlers[0].body[0]
-    expect(s.type === 'if' && s.then.length === 1 && s.else.length === 1).toBe(true)
+    expect(s.type === 'if' && s.thenBody.length === 1 && s.elseBody.length === 1).toBe(true)
   })
 
   it('reports errors with line numbers', () => {
