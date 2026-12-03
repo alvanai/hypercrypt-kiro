@@ -1,7 +1,11 @@
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
-  PART_STYLES,
+  MAX_FONT_SIZE,
+  MIN_FONT_SIZE,
+  PART_ALIGNS,
+  PART_BORDERS,
+  PART_FONTS,
   PART_TYPES,
   type Card,
   type Part,
@@ -43,6 +47,31 @@ function uniqueId(raw: unknown, prefix: string, seen: Set<string>): string {
   return id
 }
 
+/** Style values from before PartStyle became an object. */
+const LEGACY_STYLES: Record<string, Partial<PartStyle>> = {
+  plain: { border: 'none', invert: false },
+  outline: { border: 'line', invert: false },
+  shadow: { border: 'shadow', invert: false },
+  inverse: { border: 'line', invert: true },
+}
+
+function oneOf<T extends string>(v: unknown, allowed: readonly T[], fallback: T): T {
+  return allowed.includes(v as T) ? (v as T) : fallback
+}
+
+function normalizeStyle(raw: unknown, base: PartStyle): PartStyle {
+  if (typeof raw === 'string') return { ...base, ...LEGACY_STYLES[raw] }
+  if (!isObj(raw)) return { ...base }
+  return {
+    font: oneOf(raw.font, PART_FONTS, base.font),
+    size: Math.round(clamp(num(raw.size, base.size), MIN_FONT_SIZE, MAX_FONT_SIZE)),
+    align: oneOf(raw.align, PART_ALIGNS, base.align),
+    bold: typeof raw.bold === 'boolean' ? raw.bold : base.bold,
+    invert: typeof raw.invert === 'boolean' ? raw.invert : base.invert,
+    border: oneOf(raw.border, PART_BORDERS, base.border),
+  }
+}
+
 function normalizePart(raw: unknown, ids: Set<string>, names: Set<string>): Part | null {
   if (!isObj(raw)) return null
   const type: PartType = PART_TYPES.includes(raw.type as PartType) ? (raw.type as PartType) : 'text'
@@ -68,7 +97,8 @@ function normalizePart(raw: unknown, ids: Set<string>, names: Set<string>): Part
     content: str(raw.content, d.content, MAX_TEXT),
     script: str(raw.script, '', MAX_TEXT),
     visible: typeof raw.visible === 'boolean' ? raw.visible : true,
-    style: PART_STYLES.includes(raw.style as PartStyle) ? (raw.style as PartStyle) : d.style,
+    locked: typeof raw.locked === 'boolean' ? raw.locked : false,
+    style: normalizeStyle(raw.style, d.style),
   }
 }
 

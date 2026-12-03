@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { CANVAS_HEIGHT, CANVAS_WIDTH, type Card, type Part } from '../types'
 import type { Session } from '../lib/script'
 import { DARK_BACKGROUNDS, getBackground } from '../lib/backgrounds'
@@ -14,13 +14,15 @@ interface Props {
   /** Blocks interaction with the parts (for example while a dialog is open). */
   locked?: boolean
   scale?: number
+  /** Draw hidden parts faded instead of skipping them (editor). */
+  showHidden?: boolean
   children?: React.ReactNode
 }
 
 const BONE = '#f4f1e8'
 const MIDNIGHT = '#0c0b0a'
 
-export default function CardScreen({ card, session, onPartClick, onFieldChange, locked, scale = 1, children }: Props) {
+export default function CardScreen({ card, session, onPartClick, onFieldChange, locked, scale = 1, showHidden, children }: Props) {
   const dark = DARK_BACKGROUNDS.has(card.background)
   const bg = getBackground(card.background).style
 
@@ -32,11 +34,12 @@ export default function CardScreen({ card, session, onPartClick, onFieldChange, 
     >
       <div className="screen-parts" inert={locked}>
         {card.parts.map((part) =>
-          isPartVisible(part, session) ? (
+          showHidden || isPartVisible(part, session) ? (
             <PartView
               key={part.id}
               part={part}
               dark={dark}
+              hidden={!isPartVisible(part, session)}
               session={session}
               onClick={onPartClick}
               onFieldChange={onFieldChange}
@@ -52,14 +55,26 @@ export default function CardScreen({ card, session, onPartClick, onFieldChange, 
 interface PartProps {
   part: Part
   dark: boolean
+  hidden: boolean
   session: Session
   onClick?: (part: Part) => void
   onFieldChange?: (part: Part, value: string) => void
 }
 
-function PartView({ part, dark, session, onClick, onFieldChange }: PartProps) {
-  const pos = { left: part.x, top: part.y, width: part.w, height: part.h }
-  const cls = `part part--${part.type} style-${part.style}`
+function PartView({ part, dark, hidden, session, onClick, onFieldChange }: PartProps) {
+  const s = part.style
+  const pos: CSSProperties = {
+    left: part.x,
+    top: part.y,
+    width: part.w,
+    height: part.h,
+    fontFamily: s.font === 'pixel' ? 'var(--font-pixel)' : 'var(--font-mono)',
+    fontSize: s.size,
+    fontWeight: s.bold ? 700 : 400,
+    textAlign: s.align,
+    justifyContent: s.align === 'left' ? 'flex-start' : s.align === 'right' ? 'flex-end' : 'center',
+  }
+  const cls = `part part--${part.type} border-${s.border}${s.invert ? ' invert' : ''}${hidden ? ' part--hidden' : ''}`
 
   if (part.type === 'field') {
     const value = fieldText(part, session)
@@ -89,7 +104,7 @@ function PartView({ part, dark, session, onClick, onFieldChange }: PartProps) {
   const clickable = part.script.trim() !== ''
   const body =
     part.type === 'art' ? (
-      <img src={spriteDataUrl(part.content, dark ? BONE : MIDNIGHT)} alt={part.content} draggable={false} />
+      <img src={spriteDataUrl(part.content, (dark !== s.invert) ? BONE : MIDNIGHT)} alt={part.content} draggable={false} />
     ) : part.type === 'text' ? (
       part.content
     ) : null

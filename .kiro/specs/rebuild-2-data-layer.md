@@ -1,4 +1,4 @@
-# Phase 2 â€” Data layer
+# Phase 2 — Data layer
 
 Implement the stack data model and persistence from this spec. Fresh repo; write the code.
 
@@ -11,7 +11,7 @@ Implement the stack data model and persistence from this spec. Fresh repo; write
   `clamp`, part defaults. Pure functions.
 - [x] `src/lib/validate.ts`: `normalizeStack(unknown)` returns `{ stack, error }`; validates shape,
   clamps geometry, ensures unique part names per card and a valid startCardId.
-- [x] `src/lib/storage.ts`: localStorage persistence â€” load/save library, `saveStack`, `removeStack`,
+- [x] `src/lib/storage.ts`: localStorage persistence — load/save library, `saveStack`, `removeStack`,
   `downloadStack`, `importStack`, `restoreSamples`.
 - [x] `src/lib/share.ts`: hash-route helpers and lz-string encode/decode for `#/s/<data>`.
 - [x] `src/lib/backgrounds.ts`: nine 1-bit background patterns as CSS.

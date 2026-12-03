@@ -1,4 +1,4 @@
-# Phase 4 â€” Player
+# Phase 4 — Player
 
 Implement the player and two sample stacks from this spec. Fresh repo; write the code.
 

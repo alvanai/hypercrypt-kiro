@@ -19,9 +19,11 @@ import '../styles/player.css'
 
 interface Props {
   stack: Stack
+  /** When set (playtest from the editor), shows an exit button instead of the library link. */
+  onExit?: () => void
 }
 
-export default function Player({ stack }: Props) {
+export default function Player({ stack, onExit }: Props) {
   const [state, setState] = useState<PlayState>(() => startPlay(stack))
   const [muted, setMutedState] = useState(isMuted())
   const [notice, setNotice] = useState('')
@@ -74,9 +76,15 @@ export default function Player({ stack }: Props) {
   return (
     <main className="player">
       <header className="player-head">
-        <a className="btn" href="#/">
-          ← Library
-        </a>
+        {onExit ? (
+          <button type="button" className="btn" onClick={onExit}>
+            ← Back to editor
+          </button>
+        ) : (
+          <a className="btn" href="#/">
+            ← Library
+          </a>
+        )}
         <h1 className="display player-title">{stack.title}</h1>
       </header>
 

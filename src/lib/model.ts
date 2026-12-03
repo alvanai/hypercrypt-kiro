@@ -3,6 +3,7 @@ import {
   CANVAS_WIDTH,
   type Card,
   type Part,
+  type PartStyle,
   type PartType,
   type Stack,
 } from '../types'
@@ -22,17 +23,22 @@ export function clamp(n: number, min: number, max: number): number {
 
 export const MIN_PART_SIZE = 8
 
-export const PART_DEFAULTS: Record<PartType, Pick<Part, 'w' | 'h' | 'content' | 'style'>> = {
-  button: { w: 120, h: 32, content: 'Button', style: 'outline' },
-  field: { w: 200, h: 80, content: '', style: 'outline' },
-  text: { w: 200, h: 24, content: 'Text', style: 'plain' },
-  rect: { w: 100, h: 60, content: '', style: 'outline' },
-  art: { w: 64, h: 64, content: 'skull', style: 'plain' },
+const BASE_STYLE: PartStyle = { font: 'mono', size: 12, align: 'left', bold: false, invert: false, border: 'none' }
+
+export const PART_DEFAULTS: Record<PartType, { w: number; h: number; content: string; style: PartStyle }> = {
+  button: { w: 120, h: 32, content: 'Button', style: { ...BASE_STYLE, font: 'pixel', size: 14, align: 'center', border: 'line' } },
+  field: { w: 200, h: 80, content: '', style: { ...BASE_STYLE, border: 'line' } },
+  text: { w: 200, h: 24, content: 'Text', style: { ...BASE_STYLE } },
+  rect: { w: 100, h: 60, content: '', style: { ...BASE_STYLE, border: 'line' } },
+  art: { w: 64, h: 64, content: 'skull', style: { ...BASE_STYLE, align: 'center' } },
 }
 
-export function createPart(type: PartType, overrides: Partial<Part> = {}): Part {
+export type PartOverrides = Omit<Partial<Part>, 'style'> & { style?: Partial<PartStyle> }
+
+export function createPart(type: PartType, overrides: PartOverrides = {}): Part {
   const d = PART_DEFAULTS[type]
-  const part: Part = {
+  const { style, ...rest } = overrides
+  return {
     id: uid('part'),
     name: `${type}1`,
     type,
@@ -43,12 +49,11 @@ export function createPart(type: PartType, overrides: Partial<Part> = {}): Part 
     content: d.content,
     script: '',
     visible: true,
-    style: d.style,
-    ...overrides,
+    locked: false,
+    ...rest,
+    style: { ...d.style, ...style },
   }
-  return part
 }
-
 export function createCard(name = 'Card', overrides: Partial<Card> = {}): Card {
   return { id: uid('card'), name, background: 'plain', script: '', parts: [], ...overrides }
 }

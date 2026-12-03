@@ -106,3 +106,11 @@ export function restoreSamples(samples: Stack[], store: KV | null = defaultStore
   saveLibrary(lib, store)
   return lib
 }
+/** Save one stack. Returns false if the browser refused the write. */
+export function trySaveStack(stack: Stack, store: KV | null = defaultStore()): boolean {
+  const lib = loadLibrary([], store)
+  const i = lib.findIndex((s) => s.id === stack.id)
+  if (i >= 0) lib[i] = stack
+  else lib.push(stack)
+  return saveLibrary(lib, store)
+}

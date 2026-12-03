@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { parseRoute, type Route } from './route'
 import Player from './components/Player'
+import Editor from './components/Editor'
 import { SAMPLES } from './data/samples'
 import { loadLibrary } from './lib/storage'
 import { decodeStack } from './lib/share'
-import { playHref } from './lib/share'
+import { editHref, playHref } from './lib/share'
 import type { Stack } from './types'
 
 function currentRoute(): Route {
@@ -31,15 +32,17 @@ export default function App() {
       const { stack, error } = decodeStack(route.data)
       return stack ? <Player key={route.data} stack={stack} /> : <Missing message={error ?? 'Bad share link.'} />
     }
-    case 'edit':
-      return <Placeholder title="Editor" detail={`stack: ${route.id}`} />
+    case 'edit': {
+      const stack = library.find((s) => s.id === route.id)
+      return stack ? <Editor key={stack.id} stack={stack} /> : <Missing message={`No stack with id "${route.id}".`} />
+    }
     default:
       return (
         <Placeholder title="Library" detail="Your stacks will appear here.">
           <ul>
             {library.map((s) => (
               <li key={s.id}>
-                <a href={playHref(s.id)}>{s.title}</a>
+                <a href={playHref(s.id)}>{s.title}</a> · <a href={editHref(s.id)}>edit</a>
               </li>
             ))}
           </ul>

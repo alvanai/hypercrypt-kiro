@@ -47,24 +47,9 @@
   border-radius: 0;
 }
 
-.part--text,
-.part--rect {
-  padding: 0;
-}
-
-.part--text.style-outline,
-.part--text.style-shadow,
-.part--text.style-inverse {
-  padding: 6px 8px;
-}
-
 .part--button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: var(--font-pixel);
-  font-size: 14px;
   cursor: pointer;
 }
 
@@ -80,25 +65,38 @@
   cursor: pointer;
 }
 
-.style-outline {
+.part--hidden {
+  opacity: 0.35;
+}
+
+.border-line,
+.border-shadow {
   background: var(--paper);
   border: 2px solid var(--ink);
 }
 
-.style-shadow {
-  background: var(--paper);
-  border: 2px solid var(--ink);
+.border-shadow {
   box-shadow: 3px 3px 0 var(--ink);
 }
 
-.style-inverse {
-  background: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--ink);
+.part--text.border-line,
+.part--text.border-shadow,
+.part--text.invert {
+  padding: 6px 8px;
 }
 
-.part--button.style-plain {
+.part--button.border-none {
   background: transparent;
+}
+
+.invert {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.part--art.invert {
+  background: var(--ink);
 }
 
 .part--button:hover,
@@ -107,15 +105,14 @@
   color: var(--paper);
 }
 
-.part--button.style-inverse:hover {
+.part--button.invert:hover {
   background: var(--paper);
   color: var(--ink);
 }
 
-.part--clickable.part--art:hover img {
+.part--clickable.part--art:not(.invert):hover img {
   filter: invert(1);
 }
-
 .part:focus-visible {
   outline: 2px dashed var(--ink);
   outline-offset: 2px;

@@ -1,0 +1,162 @@
+.editor {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 300px;
+  grid-template-areas:
+    'top top top'
+    'cards stage insp';
+  gap: 12px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px;
+  align-items: start;
+}
+
+.editor-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.editor-cards { grid-area: cards; }
+.editor-stage { grid-area: stage; min-width: 0; }
+.editor-inspector { grid-area: insp; }
+
+.editor-title {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.editor-spacer { flex: 1 1 auto; }
+.editor-notice,
+.save-state { font-size: 0.75rem; }
+.save-failed { border: 2px dashed var(--bone); padding: 2px 6px; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.insp-heading {
+  margin: 12px 0 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.insp-hint { margin: 4px 0; font-size: 0.72rem; opacity: 0.8; }
+.insp-error { font-size: 0.72rem; text-decoration: underline wavy; }
+.dim { opacity: 0.6; }
+
+.card-list { margin: 0; padding: 0; list-style: none; }
+.card-item {
+  display: block;
+  width: 100%;
+  padding: 3px 6px;
+  text-align: left;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.card-item:hover { border-color: var(--bone); }
+.card-item.selected { color: var(--midnight); background: var(--bone); }
+
+.stage-frame { cursor: default; outline-offset: 3px; }
+.stage-frame:focus-visible { outline: 2px dashed var(--bone); }
+
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  touch-action: none;
+}
+.hit {
+  position: absolute;
+  box-sizing: border-box;
+  cursor: move;
+  touch-action: none;
+}
+.hit:hover { outline: 1px dotted var(--ink); }
+.hit.locked { cursor: not-allowed; }
+.hit.selected {
+  outline: 2px dashed var(--ink);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  touch-action: none;
+}
+.h-nw { left: -6px; top: -6px; cursor: nwse-resize; }
+.h-n { left: calc(50% - 5px); top: -6px; cursor: ns-resize; }
+.h-ne { right: -6px; top: -6px; cursor: nesw-resize; }
+.h-e { right: -6px; top: calc(50% - 5px); cursor: ew-resize; }
+.h-se { right: -6px; bottom: -6px; cursor: nwse-resize; }
+.h-s { left: calc(50% - 5px); bottom: -6px; cursor: ns-resize; }
+.h-sw { left: -6px; bottom: -6px; cursor: nesw-resize; }
+.h-w { left: -6px; top: calc(50% - 5px); cursor: ew-resize; }
+
+.tabs { display: flex; gap: 0; margin-bottom: 8px; }
+.tab {
+  flex: 1;
+  padding: 4px 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  color: var(--bone);
+  background: var(--midnight);
+  border: 2px solid var(--bone);
+  cursor: pointer;
+}
+.tab + .tab { border-left: 0; }
+.tab.selected { color: var(--midnight); background: var(--bone); }
+
+.insp { display: flex; flex-direction: column; gap: 8px; }
+.insp-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.insp-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.insp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.insp-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; }
+
+.insp input:not([type='checkbox']),
+.insp select,
+.insp textarea,
+.insp-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 5px;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--bone);
+  background: var(--midnight);
+  border: 2px solid var(--bone);
+  border-radius: 0;
+}
+.insp [aria-invalid='true'] { border-style: dashed; }
+.insp-select { margin-top: 6px; }
+
+.script-text { font-family: var(--font-mono); line-height: 1.4; resize: vertical; tab-size: 2; }
+.script-status { margin-top: 4px; font-size: 0.72rem; }
+.script-bad { border: 2px dashed var(--bone); padding: 4px 6px; }
+.script-help { margin-top: 8px; font-size: 0.75rem; }
+.script-help summary { cursor: pointer; }
+.script-help code { padding: 0 2px; border: 1px solid var(--bone); }
+.script-help ul { padding-left: 18px; }
+
+@media (max-width: 960px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'top' 'stage' 'cards' 'insp';
+  }
+}

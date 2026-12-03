@@ -1,4 +1,4 @@
-# Phase 1 â€” Scaffold
+# Phase 1 — Scaffold
 
 Set up the HyperCrypt project skeleton. This is a fresh repo; create real, runnable code from this
 spec. Do not copy from any other repository.
@@ -7,7 +7,7 @@ spec. Do not copy from any other repository.
 - [x] Vite 8, React 19, TypeScript, Tailwind CSS 4, Vitest + fast-check, lz-string. Dependencies are
   already in `package.json`.
 - [x] `vite.config.ts` uses `base: './'` so the build works from a GitHub Pages project path.
-- [x] `index.html`: title "HyperCrypt â€” HyperCard, raised from the dead", a meta description, and OG
+- [x] `index.html`: title "HyperCrypt — HyperCard, raised from the dead", a meta description, and OG
   tags pointing at `https://alvanai.github.io/hypercrypt-kiro/`.
 - [x] `src/main.tsx` mounts `App`. `src/App.tsx` implements hash routing with routes `#/` (library),
   `#/play/<id>`, `#/edit/<id>`, `#/s/<compressed>`; unknown hash falls back to library. For this

@@ -1,4 +1,4 @@
-# Phase 3 â€” HyperTalk engine
+# Phase 3 — HyperTalk engine
 
 Implement the scripting engine from this spec. Fresh repo; write the code.
 
