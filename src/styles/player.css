@@ -1,0 +1,72 @@
+.player {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.player-title {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.player-pos {
+  padding: 0 6px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.player-notice {
+  font-size: 0.8rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 4px 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--bone);
+  background: var(--midnight);
+  border: 2px solid var(--bone);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled),
+.btn:focus-visible {
+  color: var(--midnight);
+  background: var(--bone);
+  outline: none;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.player-error {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 2px dashed var(--bone);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}

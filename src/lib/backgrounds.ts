@@ -69,3 +69,4 @@ export const DEFAULT_BACKGROUND = 'plain'
 export function getBackground(id: string): Background {
   return BACKGROUNDS[id] ?? BACKGROUNDS[DEFAULT_BACKGROUND]
 }
+export const DARK_BACKGROUNDS: ReadonlySet<string> = new Set(['night', 'dots-dark'])
