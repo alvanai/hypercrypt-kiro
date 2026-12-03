@@ -189,3 +189,12 @@
   background: var(--paper);
   outline: none;
 }
+/* Show the edge of the 512x342 canvas, even for a midnight card on a midnight page. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border: 2px solid var(--bone);
+  pointer-events: none;
+}

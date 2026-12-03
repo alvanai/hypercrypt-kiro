@@ -176,7 +176,7 @@ const door = card('ld-door', 'The Door', 'dots', '', [
       'end click',
     ),
   }),
-  part('ld-door', 'text', 'tip', 24, 270, 448, 44, 'Every button holds a small script. Open the editor to read this one.', { style: { border: 'none' } }),
+  part('ld-door', 'text', 'tip', 24, 262, 448, 56, 'Every button holds a small script. Open the editor to read this one.', { style: { border: 'line' } }),
 ])
 
 const inside = card('ld-inside', 'Inside', 'plain', '', [

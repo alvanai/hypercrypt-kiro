@@ -1,0 +1,157 @@
+.library {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.lib-head {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--bone);
+}
+
+.lib-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 9vw, 3.4rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.lib-tagline {
+  margin: 8px 0 4px;
+  font-size: clamp(0.8rem, 3.6vw, 1.2rem);
+  letter-spacing: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+.lib-sub {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.lib-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lib-file {
+  display: none;
+}
+
+.lib-message {
+  min-height: 1.2em;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.lib-message.bad {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px dashed var(--bone);
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 22px;
+}
+
+.lib-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--midnight);
+  border: 3px solid var(--bone);
+  box-shadow: 5px 5px 0 var(--bone);
+}
+
+.lib-preview {
+  border-bottom: 3px solid var(--bone);
+  /* Previews are decoration; the PLAY and EDIT buttons are the controls. */
+  pointer-events: none;
+}
+
+.lib-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+}
+
+.lib-badge {
+  align-self: flex-start;
+  margin: 0;
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  color: var(--midnight);
+  background: var(--bone);
+}
+
+.lib-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.lib-meta {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.lib-blurb {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.lib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.lib-empty {
+  padding: 32px 16px;
+  text-align: center;
+  border: 3px dashed var(--bone);
+}
+
+@media (min-width: 900px) {
+  .lib-card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .lib-card.featured .lib-preview {
+    flex: 3 1 0;
+    min-width: 0;
+    align-self: flex-start;
+    border-bottom: 0;
+    border-right: 3px solid var(--bone);
+  }
+
+  .lib-card.featured .lib-body {
+    flex: 2 1 0;
+    justify-content: center;
+    padding: 20px 24px;
+  }
+
+  .lib-card.featured .lib-card-title {
+    font-size: 1.9rem;
+  }
+
+  .lib-card.featured .lib-blurb {
+    font-size: 1rem;
+  }
+}
