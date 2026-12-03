@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+:root {
+  --bone: #f4f1e8;
+  --midnight: #0c0b0a;
+  --font-pixel: 'Chicago', 'ChicagoFLF', 'Geneva', 'Courier New', monospace;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
+
+@theme {
+  --color-bone: #f4f1e8;
+  --color-midnight: #0c0b0a;
+  --font-display: 'Chicago', 'ChicagoFLF', 'Geneva', 'Courier New', monospace;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--midnight);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  image-rendering: pixelated;
+}
+
+.display {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+}
+
+a {
+  color: var(--bone);
+}
+
+.placeholder {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
