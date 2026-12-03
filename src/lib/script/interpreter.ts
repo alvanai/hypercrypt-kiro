@@ -130,9 +130,10 @@ class Run {
         const cards = this.services.cards
         let target: string | undefined
         if (s.card) {
-          const name = this.name(s.card).toLowerCase()
-          target = cards.find((c) => c.name.toLowerCase() === name)?.id
-          if (!target) throw new Fail(`There is no card named "${this.name(s.card)}".`, s.line)
+          const raw = this.name(s.card)
+          const lower = raw.toLowerCase()
+          target = (cards.find((c) => c.name.toLowerCase() === lower) ?? cards.find((c) => c.id === raw))?.id
+          if (!target) throw new Fail(`There is no card named "${raw}".`, s.line)
         } else if (cards.length > 0) {
           const last = cards.length - 1
           const i = this.index < 0 ? 0 : this.index

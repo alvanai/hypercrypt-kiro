@@ -3,6 +3,7 @@ import { SAMPLES, HOLLOW_HOUSE, LOCKED_DOOR } from './samples'
 import { normalizeStack } from '../lib/validate'
 import { parse } from '../lib/script'
 import { clickPart, currentCard, dismissAnswer, navigate, setFieldText, startPlay, type PlayState } from '../lib/player'
+import { checkStack } from '../lib/health'
 import type { Stack } from '../types'
 
 function partId(stack: Stack, state: PlayState, name: string): string {
@@ -33,6 +34,11 @@ describe('samples', () => {
           expect(parse(src).errors, src).toEqual([])
           for (const m of src.matchAll(/go to card "([^"]+)"/g)) expect(names.has(m[1].toLowerCase()), m[1]).toBe(true)
         }
+      })
+
+      it('has no health errors or warnings', () => {
+        const r = checkStack(stack)
+        expect(r.issues).toEqual([])
       })
 
       it('visits no error when every card is entered in order', () => {

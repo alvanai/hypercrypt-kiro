@@ -160,3 +160,27 @@
     grid-template-areas: 'top' 'stage' 'cards' 'insp';
   }
 }
+.health { margin-top: 8px; }
+.health-ok,
+.health-summary { margin: 4px 0; font-size: 0.8rem; }
+.health-list { margin: 0; padding: 0; list-style: none; }
+.health-item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 4px 6px;
+  text-align: left;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--bone);
+  background: transparent;
+  border: 2px solid var(--bone);
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.health-item.warning { border-style: dashed; }
+button.health-item { cursor: pointer; }
+button.health-item:hover,
+button.health-item:focus-visible { color: var(--midnight); background: var(--bone); outline: none; }
+.health-tag { font-family: var(--font-pixel); font-weight: 700; }

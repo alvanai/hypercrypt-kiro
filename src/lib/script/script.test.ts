@@ -100,6 +100,10 @@ describe('interpret', () => {
     })
   })
 
+  it('navigates by card id too', () => {
+    expect(exec(click(`go to card "${cardC.id}"`)).effects).toEqual([{ type: 'go', cardId: cardC.id }])
+  })
+
   it('stops after go', () => {
     const r = exec(click('go next\nanswer "never"'))
     expect(r.effects.some((e) => e.type === 'answer')).toBe(false)

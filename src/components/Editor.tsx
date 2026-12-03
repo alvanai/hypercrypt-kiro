@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
@@ -22,6 +22,7 @@ import {
   endLive, isPartNameFree, moveCard, redo, setLive, setStartCard, undo, updateCard, updatePart,
   updateStack, type History, type PartPatch,
 } from '../lib/edit'
+import { checkStack, type HealthIssue } from '../lib/health'
 import { MIN_PART_SIZE, cloneStack } from '../lib/model'
 import { createSession } from '../lib/script'
 import { shareUrl } from '../lib/share'
@@ -89,6 +90,7 @@ export default function Editor({ stack: initial }: Props) {
   const [notice, setNotice] = useState('')
 
   const stack = history.present
+  const health = useMemo(() => checkStack(stack), [stack])
   const card: Card = stack.cards.find((c) => c.id === cardId) ?? stack.cards[0]
   const part = card.parts.find((p) => p.id === partId) ?? null
 
@@ -165,6 +167,11 @@ export default function Editor({ stack: initial }: Props) {
     setCardId(id)
     setPartId(null)
     setTab('card')
+  }
+  const focusIssue = (issue: HealthIssue) => {
+    if (!issue.cardId) return
+    selectCard(issue.cardId)
+    if (issue.partId) selectPart(issue.partId)
   }
 
   useEffect(() => {
@@ -410,7 +417,34 @@ export default function Editor({ stack: initial }: Props) {
               </select>
             </Field>
             <p className="insp-hint">{stack.cards.length} card{stack.cards.length === 1 ? '' : 's'}.</p>
-          </div>
+            <section className="health" aria-label="Health">
+              <h2 className="insp-heading">Health</h2>
+              {health.issues.length === 0 ? (
+                <p className="health-ok" role="status">All clear. No problems found.</p>
+              ) : (
+                <>
+                  <p className="health-summary" role="status">
+                    {health.errors} error{health.errors === 1 ? '' : 's'}, {health.warnings} warning{health.warnings === 1 ? '' : 's'}
+                  </p>
+                  <ul className="health-list">
+                    {health.issues.map((issue, i) => (
+                      <li key={`${issue.code}-${issue.cardId ?? ''}-${issue.partId ?? ''}-${issue.line ?? ''}-${i}`}>
+                        {issue.cardId ? (
+                          <button type="button" className={`health-item ${issue.severity}`} onClick={() => focusIssue(issue)}>
+                            <span className="health-tag">{issue.severity === 'error' ? 'ERROR' : 'WARN'}</span> {issue.message}
+                          </button>
+                        ) : (
+                          <span className={`health-item ${issue.severity}`}>
+                            <span className="health-tag">{issue.severity === 'error' ? 'ERROR' : 'WARN'}</span> {issue.message}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p className="insp-hint">Checked {new Date(health.checkedAt).toLocaleTimeString()}.</p>
+            </section>          </div>
         )}
       </aside>
     </main>
